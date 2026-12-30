@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10130f">
+    <meta name="description" content="Explore as Ilhas de Veyra e prepare expedições além da Fenda.">
+    <title>Æther Chronicles — Ecos da Fenda</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Æther Chronicles — início">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span class="brand-name">ÆTHER <span>CHRONICLES</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="save-status"><span class="status-dot"></span><span id="save-status">Salvo neste dispositivo</span></span>
+          <button class="icon-button" id="reset-button" type="button" title="Recomeçar aventura" aria-label="Recomeçar aventura">↻</button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="main-column" aria-label="Aventura">
+          <section class="hero-banner">
+            <div class="hero-copy">
+              <p class="eyebrow"><span class="eyebrow-line"></span> CAPÍTULO I · ECOS DA FENDA</p>
+              <h1>As Ilhas de <em>Veyra</em></h1>
+              <p class="hero-description">Uma fronteira esquecida flutua sobre o mar de nuvens. Seus ecos guardam mais do que ruínas.</p>
+            </div>
+            <div class="hero-orb" aria-hidden="true"><span>✧</span></div>
+            <div class="banner-foot">
+              <span><span class="weather-icon">◒</span> Bruma astral</span>
+              <span>REGIÃO 01 <b>—</b> EXPLORAÇÃO</span>
+            </div>
+          </section>
+
+          <section class="section-block zone-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">ESCOLHA SEU CAMINHO</p>
+                <h2>Territórios de Veyra</h2>
+              </div>
+              <span class="section-note">3 áreas descobertas</span>
+            </div>
+            <div class="zone-grid" id="zone-list" aria-label="Áreas exploráveis"></div>
+          </section>
+
+          <section class="exploration-card" id="exploration-card">
+            <div class="exploration-topline">
+              <div>
+                <p class="eyebrow">ÁREA ATUAL</p>
+                <h2 id="current-zone-name">Bosque de Nimbo</h2>
+              </div>
+              <span class="danger-pill" id="zone-danger">AMEAÇA · BAIXA</span>
+            </div>
+            <p class="zone-description" id="current-zone-description"></p>
+            <div class="landscape" id="landscape" role="img" aria-label="Ilustração da área atual">
+              <div class="landscape-moon"></div>
+              <div class="landscape-mountain mountain-back"></div>
+              <div class="landscape-mountain mountain-front"></div>
+              <div class="landscape-ground"></div>
+              <div class="landscape-rune">✧</div>
+              <div class="landscape-label"><span class="status-dot"></span> EXPLORAÇÃO LIVRE</div>
+            </div>
+            <div class="exploration-actions">
+              <div class="reward-preview">
+                <span class="reward-icon">✦</span>
+                <span><b>Risco, descoberta, recompensa.</b><small>Encontros rendem experiência, coroas e fragmentos.</small></span>
+              </div>
+              <button class="primary-button" id="explore-button" type="button">
+                <span>Explorar a área</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="section-block expedition-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">PROGRESSO NO SEU RITMO</p>
+                <h2>Expedição além da Fenda</h2>
+              </div>
+              <span class="offline-badge"><span>◷</span> Continua offline</span>
+            </div>
+            <div class="expedition-card" id="expedition-card"></div>
+          </section>
+        </section>
+
+        <aside class="side-column" aria-label="Personagem e atividade">
+          <section class="character-card">
+            <div class="character-heading">
+              <div class="avatar" aria-hidden="true"><span>✦</span></div>
+              <div>
+                <p class="eyebrow">VIAJANTE DA FENDA</p>
+                <h2>Andarilho</h2>
+              </div>
+              <span class="level-tag" id="level-label">NV. 1</span>
+            </div>
+            <div class="xp-line"><span>Experiência</span><span id="xp-label">0 / 100</span></div>
+            <div class="meter xp-meter"><span id="xp-meter"></span></div>
+            <div class="vitals">
+              <div class="vital-row"><span>Vitalidade</span><span id="health-label">100 / 100</span></div>
+              <div class="meter health-meter"><span id="health-meter"></span></div>
+            </div>
+            <div class="stats-row">
+              <div class="stat"><span class="stat-icon gold">◈</span><span><small>Coroas</small><b id="gold-value">90</b></span></div>
+              <div class="stat"><span class="stat-icon aether">✧</span><span><small>Fragmentos</small><b id="shard-value">0</b></span></div>
+            </div>
+            <div class="build-picker">
+              <p class="eyebrow">ESTILO DE COMBATE</p>
+              <div class="build-options" role="group" aria-label="Estilo de combate">
+                <button class="build-option selected" data-build="sentinel" type="button" aria-pressed="true">
+                  <span>◈</span><span><b>Guardião</b><small>Resiste mais</small></span>
+                </button>
+                <button class="build-option" data-build="strider" type="button" aria-pressed="false">
+                  <span>➶</span><span><b>Errante</b><small>Golpe mais forte</small></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="combat-card" id="combat-card">
+            <div class="section-heading compact">
+              <div><p class="eyebrow">ENCONTRO</p><h2 id="combat-title">Pronto para partir</h2></div>
+              <span class="combat-indicator" id="combat-indicator">○</span>
+            </div>
+            <p class="combat-copy" id="combat-copy">Explore uma área para encontrar criaturas e segredos.</p>
+            <div class="enemy-panel" id="enemy-panel" hidden>
+              <div class="enemy-top"><span id="enemy-name">Sentinela da Bruma</span><span id="enemy-health-label">60 / 60</span></div>
+              <div class="meter enemy-meter"><span id="enemy-health-meter"></span></div>
+              <div class="enemy-art" aria-hidden="true"><span>♜</span></div>
+              <div class="combat-actions">
+                <button class="combat-button attack-button" id="attack-button" type="button">Atacar <kbd>1</kbd></button>
+                <button class="combat-button skill-button" id="skill-button" type="button">Habilidade <kbd>2</kbd></button>
+                <button class="combat-button dodge-button" id="dodge-button" type="button">Esquivar <kbd>3</kbd></button>
+              </div>
+              <p class="combat-hint" id="combat-hint" aria-live="polite">O inimigo prepara um ataque...</p>
+            </div>
+            <div class="build-bonus" id="build-bonus"><span>✦</span> Escolha um estilo para definir sua estratégia.</div>
+          </section>
+
+          <section class="activity-card">
+            <div class="section-heading compact"><div><p class="eyebrow">DIÁRIO DE VIAGEM</p><h2>Últimos ecos</h2></div></div>
+            <ul class="activity-list" id="activity-list" aria-live="polite"></ul>
+          </section>
+        </aside>
+      </main>
+      <footer class="footer"><span>ÆTHER CHRONICLES <b>·</b> PROTÓTIPO JOGÁVEL</span><span>Seu progresso fica salvo neste dispositivo.</span></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="result-dialog" id="result-dialog">
+      <div class="dialog-mark">✦</div>
+      <p class="eyebrow">ECOS DA EXPEDIÇÃO</p>
+      <h2 id="result-title">Você voltou de Veyra</h2>
+      <p id="result-copy"></p>
+      <div class="result-rewards" id="result-rewards"></div>
+      <button class="primary-button" id="close-result" type="button">Continuar aventura <span>→</span></button>
+    </dialog>
+  </body>
+</html>
